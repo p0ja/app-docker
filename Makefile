@@ -27,7 +27,7 @@ full-up:
 	docker compose --profile db --profile cache --profile mail --profile tools up -d
 
 postgres-up:
-	INSTALL_PGSQL=true DB_DRIVER=pgsql DB_HOST=postgres docker compose --profile postgres --profile cache --profile mail --profile tools up -d
+	INSTALL_PGSQL=true DB_DRIVER=pgsql DB_HOST=postgres docker compose --profile postgres --profile cache --profile mail --profile tools up -d --build
 
 build:
 	docker compose build

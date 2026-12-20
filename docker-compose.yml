@@ -23,6 +23,7 @@ services:
       args:
         INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
         INSTALL_IMAGICK: ${INSTALL_IMAGICK:-false}
+        INSTALL_PGSQL: ${INSTALL_PGSQL:-false}
     environment:
       DB_HOST: ${DB_HOST:-mysql}
       DB_NAME: ${DB_NAME:-appname}
