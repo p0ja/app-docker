@@ -162,6 +162,8 @@ make reset
 ```
 
 ## Validation checklist
+Commands and expected output for each startup mode are in `docs/validation.md`.
+
 - Base stack boots successfully.
 - Optional `db` profile boots successfully when using MariaDB/MySQL.
 - Optional `postgres` profile boots successfully when using PostgreSQL.

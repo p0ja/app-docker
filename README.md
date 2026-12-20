@@ -141,43 +141,9 @@ docker compose config
 - `docker/conf.d/examples/nginx.plain-php.conf.template` — example for simpler PHP sites without front-controller fallback
 
 ## Validation checklist
-### Base stack
-```bash
-cp .env-dist .env
-docker compose down -v
-docker compose build --no-cache
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100 web php
-```
-
-### MariaDB profile
-```bash
-docker compose down -v
-docker compose --profile db up -d --build
-docker compose --profile db ps
-docker compose --profile db logs --tail=100 web php mysql
-```
-
-### PostgreSQL profile
-```bash
-cp .env-dist .env
-# then set DB_DRIVER=pgsql, DB_HOST=postgres, INSTALL_PGSQL=true
-docker compose down -v
-docker compose build --no-cache
-docker compose --profile postgres up -d
-docker compose --profile postgres ps
-docker compose --profile postgres logs --tail=100 web php postgres
-```
-
-### Full stack
-```bash
-docker compose down -v
-docker compose --profile db --profile postgres --profile cache --profile mail --profile tools up -d --build
-docker compose --profile db --profile postgres --profile cache --profile mail --profile tools ps
-docker compose --profile db --profile postgres --profile cache --profile mail --profile tools logs --tail=100 web php mysql postgres redis adminer mailpit
-```
+To check that each startup mode works, follow `docs/validation.md`. It has the commands for the base stack, MariaDB, PostgreSQL and the full stack, and the output each one should give.
 
 ## Documentation
+- `docs/validation.md` — commands and expected output for checking each startup mode
 - `docs/project-context.md` — persistent project knowledge and technical notes
 - `docs/troubleshooting.md` — deeper troubleshooting steps and common fixes

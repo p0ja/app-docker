@@ -15,5 +15,9 @@ require_once __DIR__ . '/../config/db.php';
 </head>
 <body>
 Running
+<p>
+    Database (<?= htmlspecialchars($db['db_driver']) ?>):
+    <?= $connection !== null ? 'connected' : 'not connected: ' . htmlspecialchars($connectionError) ?>
+</p>
 </body>
 </html>
