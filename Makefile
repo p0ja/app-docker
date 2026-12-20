@@ -7,8 +7,8 @@ help:
 	@echo "  postgres-up   - Start PostgreSQL-based stack with cache, mail, and tools profiles"
 	@echo "  build         - Build images"
 	@echo "  rebuild       - Rebuild images without cache and restart base stack"
-	@echo "  down          - Stop containers"
-	@echo "  reset         - Stop containers, remove volumes, rebuild, and start all profiles"
+	@echo "  down          - Stop containers of all profiles"
+	@echo "  reset         - Ask, then stop containers, delete database volumes, rebuild, and start all profiles"
 	@echo "  logs          - Show recent logs for base stack"
 	@echo "  full-logs     - Show recent logs for stack including MariaDB/PostgreSQL"
 	@echo "  ps            - Show container status"
@@ -37,10 +37,13 @@ rebuild:
 	docker compose up -d
 
 down:
-	docker compose down
+	docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down
 
 reset:
-	docker compose down -v
+	@printf 'Delete all database data (mysql_data and postgres_data volumes)? [y/N] '; \
+	read answer; \
+	if [ "$$answer" != y ] && [ "$$answer" != Y ]; then echo Aborted.; exit 1; fi
+	docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down -v
 	docker compose build --no-cache
 	docker compose --profile db --profile postgres --profile cache --profile mail --profile tools up -d
 

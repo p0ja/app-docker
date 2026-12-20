@@ -110,11 +110,11 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 
 ## Quick reset and rebuild
 
-Use this sequence to test the full stack from a clean local state:
+Use this sequence to test the full stack from a clean local state. This deletes all local database data (the `mysql_data` and `postgres_data` volumes).
 
 ```bash
 cp .env-dist .env
-docker compose down -v
+docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down -v
 docker compose build --no-cache
 docker compose --profile db --profile postgres --profile cache --profile mail --profile tools up -d
 docker compose ps
