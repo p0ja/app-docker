@@ -8,6 +8,7 @@ class Config
         private array $dbSettings = [],
     ) {
         $this->dbSettings = [
+            'db_driver' => getenv('DB_DRIVER') ?: 'mysql',
             'db_host'   => getenv('DB_HOST'),
             'db_name'   => getenv('DB_NAME'),
             'db_user'   => getenv('DB_USER'),

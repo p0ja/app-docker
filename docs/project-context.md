@@ -142,10 +142,10 @@ Full stack with PostgreSQL:
 INSTALL_PGSQL=true DB_DRIVER=pgsql DB_HOST=postgres docker compose --profile postgres --profile cache --profile mail --profile tools up -d --build
 ```
 
-Clean rebuild:
+Clean rebuild. This deletes all local database data (the `mysql_data` and `postgres_data` volumes).
 
 ```bash
-docker compose down -v
+docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down -v
 docker compose build --no-cache
 docker compose --profile db --profile postgres --profile cache --profile mail --profile tools up -d
 ```
@@ -162,6 +162,8 @@ make reset
 ```
 
 ## Validation checklist
+Commands and expected output for each startup mode are in `docs/validation.md`.
+
 - Base stack boots successfully.
 - Optional `db` profile boots successfully when using MariaDB/MySQL.
 - Optional `postgres` profile boots successfully when using PostgreSQL.
@@ -174,10 +176,10 @@ Database data is stored in named Docker volumes:
 - `mysql_data`
 - `postgres_data`
 
-If database initialization scripts should re-run, remove volumes first:
+If database initialization scripts should re-run, remove volumes first. This deletes all local database data (the `mysql_data` and `postgres_data` volumes).
 
 ```bash
-docker compose down -v
+docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down -v
 ```
 
 ## Important implementation notes
