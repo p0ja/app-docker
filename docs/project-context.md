@@ -187,6 +187,7 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 
 ## Important implementation notes
 - `docker-compose.yml` uses environment-variable substitution with fallback defaults.
+- Only the web port is reachable from other devices on your network. MariaDB, PostgreSQL, Redis, Adminer and Mailpit are published on `127.0.0.1` only, because they use default passwords or none.
 - Docker Compose auto-loads `.env`; `.env-dist` is only a template and should be copied to `.env`.
 - Nginx config is templated through `docker/conf.d/nginx.conf.template`.
 - Additional Nginx examples are stored under `docker/conf.d/examples/`.
