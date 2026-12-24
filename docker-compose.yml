@@ -89,7 +89,7 @@ services:
     image: redis:7-alpine
     profiles: ["cache"]
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "${REDIS_PUBLISHED_PORT:-6379}:6379"
     restart: unless-stopped
     networks:
       - appnamenet

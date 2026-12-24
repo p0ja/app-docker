@@ -6,7 +6,7 @@ The `cp` commands below overwrite `.env`. Back it up first if you have customise
 
 `docker compose down` only stops the services of the profiles you pass to it. Pass the same `--profile` flags to `down` as to `up`, or the optional services keep running.
 
-`docker compose down -v` also deletes the `mysql_data` and `postgres_data` volumes, so all local database data is lost. The steps below don't use `-v`. Add it only when you want a fresh database, for example to re-run `docker/db/init.sql`.
+`docker compose down -v` also deletes the `mysql_data` and `postgres_data` volumes, so all local database data is lost. The steps below don't use `-v`. Add it only when you want a fresh database, for example to re-run your own MariaDB init scripts from `docker/db/`.
 
 ## App database check
 

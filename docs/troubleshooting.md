@@ -60,7 +60,7 @@ If using the `postgres` profile, check:
 ### App cannot connect to Redis
 If using the `cache` profile, check:
 - `REDIS_HOST=redis`
-- `REDIS_PORT=6379`
+- `REDIS_PORT=6379` (to change the port on your machine, set `REDIS_PUBLISHED_PORT` instead)
 - `docker compose --profile cache logs redis`
 
 ### Email is not visible in Mailpit

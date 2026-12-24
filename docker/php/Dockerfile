@@ -57,7 +57,7 @@ RUN set -eux; \
         pecl install xdebug && docker-php-ext-enable xdebug; \
     fi; \
     if [ "$INSTALL_IMAGICK" = "true" ]; then \
-        pecl install imagick-3.7.0 && docker-php-ext-enable imagick; \
+        pecl install imagick-3.8.1 && docker-php-ext-enable imagick; \
     fi
 
 RUN adduser --disabled-password --gecos "" app

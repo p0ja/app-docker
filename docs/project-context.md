@@ -109,7 +109,8 @@ Optional-service variables:
 - `POSTGRES_PASSWORD`
 - `POSTGRES_PORT`
 - `REDIS_HOST`
-- `REDIS_PORT`
+- `REDIS_PORT`: the port PHP connects to inside Docker, always `6379` for the bundled Redis
+- `REDIS_PUBLISHED_PORT`: the port Redis is published on, on your machine
 - `ADMINER_PORT`
 - `SMTP_HOST`
 - `SMTP_PORT`
