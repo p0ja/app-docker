@@ -1,5 +1,7 @@
 # Validating the startup modes
 
+`make validate` runs these checks automatically, except the Adminer logins, in separate test containers. Use the steps below to check a mode by hand.
+
 Run these commands from the repository root to check that each startup mode in the README works. They assume the default ports from `.env-dist`.
 
 The `cp` commands below overwrite `.env`. Back it up first if you have customised it.
@@ -54,7 +56,7 @@ Expected:
 
   | Field | Value |
   |---|---|
-  | System | MySQL / MariaDB |
+  | System | MySQL |
   | Server | `mysql` |
   | Username | `user` |
   | Password | `password` |
@@ -133,4 +135,4 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 
 ## Last run
 
-All four modes passed on 2026-12-20 with Docker Compose 2.27.
+All four modes passed `make validate` on 2026-12-24 with Docker Compose 2.27.

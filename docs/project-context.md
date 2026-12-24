@@ -162,6 +162,7 @@ make full-up
 make postgres-up
 make logs
 make reset
+make validate
 ```
 
 ## Validation checklist
@@ -217,3 +218,4 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 - Added `docs/validation.md` with tested commands for each startup mode.
 - Made the `down` commands stop every profile, and made `make reset` ask before deleting database data.
 - Added the `.env.mysql` and `.env.pgsql` sample files.
+- Added `make validate` and a GitHub Actions workflow that runs the same checks.

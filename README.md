@@ -82,7 +82,7 @@ Add MariaDB:
 docker compose --profile db up -d --build
 ```
 
-Add PostgreSQL:
+Add PostgreSQL. For this and the next PostgreSQL command, use the PostgreSQL settings first (`cp .env.pgsql .env`), or the app still looks for MariaDB:
 
 ```bash
 docker compose --profile postgres up -d --build
@@ -139,7 +139,17 @@ docker compose config
 - `docker/conf.d/examples/nginx.plain-php.conf.template` — example for simpler PHP sites without front-controller fallback
 
 ## Validation checklist
-To check that each startup mode works, follow `docs/validation.md`. It has the commands for the base stack, MariaDB, PostgreSQL and the full stack, and the output each one should give.
+To check every startup mode with one command, run:
+
+```bash
+make validate
+```
+
+It uses separate test containers and free ports, so your `.env`, running containers and database data are not touched. To check one mode, run for example `make validate MODE=db` (`base`, `db`, `postgres` or `full`).
+
+The same script runs on GitHub for every pull request and every push to `master` (`.github/workflows/ci-smoke.yml`), together with a build of the optional PHP extensions.
+
+To check the modes by hand, follow `docs/validation.md`. It has the commands for the base stack, MariaDB, PostgreSQL and the full stack, and the output each one should give.
 
 ## Documentation
 - `docs/validation.md` — commands and expected output for checking each startup mode

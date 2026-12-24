@@ -1,4 +1,4 @@
-.PHONY: help up full-up postgres-up build rebuild down reset logs full-logs ps config shell-php shell-web mysql-logs postgres-logs redis-logs mail-logs
+.PHONY: help up full-up postgres-up build rebuild down reset validate logs full-logs ps config shell-php shell-web mysql-logs postgres-logs redis-logs mail-logs
 
 help:
 	@echo "Available targets:"
@@ -9,6 +9,7 @@ help:
 	@echo "  rebuild       - Rebuild images without cache and restart base stack"
 	@echo "  down          - Stop containers of all profiles"
 	@echo "  reset         - Ask, then stop containers, delete database volumes, rebuild, and start all profiles"
+	@echo "  validate      - Check every startup mode in separate test containers (one mode: make validate MODE=db)"
 	@echo "  logs          - Show recent logs for base stack"
 	@echo "  full-logs     - Show recent logs for stack including MariaDB/PostgreSQL"
 	@echo "  ps            - Show container status"
@@ -46,6 +47,9 @@ reset:
 	docker compose --profile db --profile postgres --profile cache --profile mail --profile tools down -v
 	docker compose build --no-cache
 	docker compose --profile db --profile postgres --profile cache --profile mail --profile tools up -d
+
+validate:
+	bash scripts/validate.sh $(MODE)
 
 logs:
 	docker compose logs --tail=100 web php
