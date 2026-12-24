@@ -23,6 +23,7 @@ Use:
 - `DB_DRIVER=mysql`
 - `DB_HOST=mysql`
 - Compose profile: `db`
+- Sample settings: `cp .env.mysql .env`
 
 ### PostgreSQL mode
 Use:
@@ -30,6 +31,7 @@ Use:
 - `DB_HOST=postgres`
 - `INSTALL_PGSQL=true`
 - Compose profile: `postgres`
+- Sample settings: `cp .env.pgsql .env`
 
 If your PHP application needs native PostgreSQL support, enable PostgreSQL extensions during build with:
 
@@ -124,7 +126,7 @@ docker compose config
 
 ## Reusing this starter for a new project
 1. Copy your application into `./app`.
-2. Copy `.env-dist` to `.env`.
+2. Copy `.env-dist` to `.env`, or start from a sample for your database mode: `.env.mysql` or `.env.pgsql`.
 3. Set `APP_DOCUMENT_ROOT` to match your app.
 4. Choose the Compose profiles you need.
 5. Choose the database mode that matches your app:

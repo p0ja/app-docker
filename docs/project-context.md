@@ -88,8 +88,10 @@ Mailpit UI <- MAILPIT_UI_PORT (optional, tools/mail profile)
 ## Environment variables
 The Compose setup reads values from `.env`.
 
-Template file:
+Template files:
 - `.env-dist`
+- `.env.mysql`: MariaDB/MySQL mode, the same values as `.env-dist`
+- `.env.pgsql`: PostgreSQL mode, with `DB_DRIVER=pgsql`, `DB_HOST=postgres` and `INSTALL_PGSQL=true`
 
 Core variables:
 - `WEB_PORT`

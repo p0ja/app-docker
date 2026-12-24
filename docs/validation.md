@@ -66,12 +66,10 @@ docker compose --profile db --profile tools down
 
 ## 3. PostgreSQL mode (`postgres` profile)
 
-In `.env`, set:
+Switch to the PostgreSQL sample settings, which differ from `.env-dist` only in `DB_DRIVER=pgsql`, `DB_HOST=postgres` and `INSTALL_PGSQL=true`:
 
-```env
-DB_DRIVER=pgsql
-DB_HOST=postgres
-INSTALL_PGSQL=true
+```bash
+cp .env.pgsql .env
 ```
 
 Then rebuild and start. `--build` is required, because `INSTALL_PGSQL` only takes effect when the PHP image is built.
