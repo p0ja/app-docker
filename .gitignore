@@ -1,5 +1,5 @@
 # Local environment overrides
 .env
 
-# Persistent database data
-mysql_data/
+# Editor settings
+.idea/
