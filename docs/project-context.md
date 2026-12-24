@@ -49,8 +49,8 @@ Recommended settings:
 - `INSTALL_PGSQL=true`
 - use Compose profile: `postgres`
 
-If the application requires PHP PostgreSQL drivers, the PHP image can now install:
-- `pdo_pgsql`
+`INSTALL_PGSQL=true` makes the PHP image install:
+- `pdo_pgsql`, which the bundled `app/config/db.php` needs to connect in this mode
 - `pgsql`
 
 ## Architecture and request flow
@@ -88,8 +88,10 @@ Mailpit UI <- MAILPIT_UI_PORT (optional, tools/mail profile)
 ## Environment variables
 The Compose setup reads values from `.env`.
 
-Template file:
+Template files:
 - `.env-dist`
+- `.env.mysql`: MariaDB/MySQL mode, the same values as `.env-dist`
+- `.env.pgsql`: PostgreSQL mode, with `DB_DRIVER=pgsql`, `DB_HOST=postgres` and `INSTALL_PGSQL=true`
 
 Core variables:
 - `WEB_PORT`
@@ -123,7 +125,7 @@ Optional-service variables:
 - `MYSQL_DATABASE`
 
 ## Local development workflow
-Base stack only:
+Base stack only. The `cp` command overwrites an existing `.env`, so skip it if you already have one.
 
 ```bash
 cp .env-dist .env
@@ -207,3 +209,9 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 - Added Nginx examples for multiple app styles.
 - Simplified the PHP image baseline and made `xdebug`/`imagick` optional.
 - Added a validation checklist and clearer starter scope documentation.
+- Fixed the first MariaDB start and its healthcheck.
+- Passed `INSTALL_PGSQL` through Compose to the PHP image build.
+- Made the bundled app connect through PDO based on `DB_DRIVER` and show the connection status.
+- Added `docs/validation.md` with tested commands for each startup mode.
+- Made the `down` commands stop every profile, and made `make reset` ask before deleting database data.
+- Added the `.env.mysql` and `.env.pgsql` sample files.

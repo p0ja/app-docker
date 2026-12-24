@@ -2,6 +2,8 @@
 
 Run these commands from the repository root to check that each startup mode in the README works. They assume the default ports from `.env-dist`.
 
+The `cp` commands below overwrite `.env`. Back it up first if you have customised it.
+
 `docker compose down` only stops the services of the profiles you pass to it. Pass the same `--profile` flags to `down` as to `up`, or the optional services keep running.
 
 `docker compose down -v` also deletes the `mysql_data` and `postgres_data` volumes, so all local database data is lost. The steps below don't use `-v`. Add it only when you want a fresh database, for example to re-run `docker/db/init.sql`.
@@ -66,12 +68,10 @@ docker compose --profile db --profile tools down
 
 ## 3. PostgreSQL mode (`postgres` profile)
 
-In `.env`, set:
+Switch to the PostgreSQL sample settings, which differ from `.env-dist` only in `DB_DRIVER=pgsql`, `DB_HOST=postgres` and `INSTALL_PGSQL=true`:
 
-```env
-DB_DRIVER=pgsql
-DB_HOST=postgres
-INSTALL_PGSQL=true
+```bash
+cp .env.pgsql .env
 ```
 
 Then rebuild and start. `--build` is required, because `INSTALL_PGSQL` only takes effect when the PHP image is built.
