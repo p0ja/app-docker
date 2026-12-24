@@ -53,10 +53,10 @@ services:
       - ./docker/db:/docker-entrypoint-initdb.d:ro
       - mysql_data:/var/lib/mysql
     ports:
-      - "${MYSQL_PORT:-3325}:3306"
+      - "127.0.0.1:${MYSQL_PORT:-3325}:3306"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      test: ["CMD-SHELL", "mariadb -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e 'SELECT 1'"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -74,7 +74,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -89,7 +89,7 @@ services:
     image: redis:7-alpine
     profiles: ["cache"]
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_PUBLISHED_PORT:-6379}:6379"
     restart: unless-stopped
     networks:
       - appnamenet
@@ -98,7 +98,7 @@ services:
     image: adminer:4
     profiles: ["tools"]
     ports:
-      - "${ADMINER_PORT:-8080}:8080"
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
     restart: unless-stopped
     networks:
       - appnamenet
@@ -107,8 +107,8 @@ services:
     image: axllent/mailpit:v1.21
     profiles: ["mail", "tools"]
     ports:
-      - "${MAILPIT_SMTP_PORT:-1025}:1025"
-      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
     restart: unless-stopped
     networks:
       - appnamenet

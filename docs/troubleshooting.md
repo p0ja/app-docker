@@ -45,6 +45,15 @@ If using the `db` profile, check:
 - `.env`
 - `docker compose config`
 
+### MariaDB stays unhealthy with "Access denied"
+The user in `.env` does not exist in the database. This happens when `MYSQL_USER` or `MYSQL_PASSWORD` changed after the first start, or when the first start was interrupted. MariaDB only creates the user in an empty volume.
+
+Create the user yourself, or start with an empty database. This deletes all local database data:
+
+```bash
+make reset
+```
+
 ### App cannot connect to PostgreSQL
 If using the `postgres` profile, check:
 - `DB_DRIVER=pgsql`
@@ -60,7 +69,7 @@ If using the `postgres` profile, check:
 ### App cannot connect to Redis
 If using the `cache` profile, check:
 - `REDIS_HOST=redis`
-- `REDIS_PORT=6379`
+- `REDIS_PORT=6379` (to change the port on your machine, set `REDIS_PUBLISHED_PORT` instead)
 - `docker compose --profile cache logs redis`
 
 ### Email is not visible in Mailpit

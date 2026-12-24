@@ -49,7 +49,6 @@ RUN set -eux; \
         echo 'opcache.interned_strings_buffer=8'; \
         echo 'opcache.max_accelerated_files=4000'; \
         echo 'opcache.revalidate_freq=2'; \
-        echo 'opcache.fast_shutdown=1'; \
     } > /usr/local/etc/php/conf.d/opcache-recommended.ini
 
 RUN set -eux; \
@@ -57,7 +56,7 @@ RUN set -eux; \
         pecl install xdebug && docker-php-ext-enable xdebug; \
     fi; \
     if [ "$INSTALL_IMAGICK" = "true" ]; then \
-        pecl install imagick-3.7.0 && docker-php-ext-enable imagick; \
+        pecl install imagick-3.8.1 && docker-php-ext-enable imagick; \
     fi
 
 RUN adduser --disabled-password --gecos "" app

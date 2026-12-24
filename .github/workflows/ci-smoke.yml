@@ -1,0 +1,50 @@
+name: CI smoke checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  startup-mode:
+    name: Startup mode (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [base, db, postgres, full]
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/validate.sh ${{ matrix.mode }}
+
+  optional-extensions:
+    name: Optional PHP extensions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the PHP image with every optional extension
+        run: >
+          docker build -f docker/php/Dockerfile -t php-optional
+          --build-arg INSTALL_XDEBUG=true
+          --build-arg INSTALL_IMAGICK=true
+          --build-arg INSTALL_PGSQL=true .
+      - name: Check that the extensions load
+        run: |
+          docker run --rm php-optional php -r '
+            foreach (["xdebug", "imagick", "pdo_pgsql", "pgsql"] as $extension) {
+                if (!extension_loaded($extension)) {
+                    fwrite(STDERR, "$extension is not loaded\n");
+                    exit(1);
+                }
+                echo "$extension is loaded\n";
+            }'
