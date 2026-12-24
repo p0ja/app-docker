@@ -1,5 +1,8 @@
 # Local environment overrides
 .env
 
+# Composer packages
+app/vendor/
+
 # Editor settings
 .idea/

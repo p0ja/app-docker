@@ -85,6 +85,13 @@ If using the `tools` profile, try:
 - server: `postgres` for PostgreSQL
 - username/password/database values from your selected database settings
 
+### Composer cannot write to `/app`
+The `php` container runs as user ID 1000. On Linux, `composer install` fails with "/app/vendor does not exist and could not be created" when `./app` belongs to another user ID. Check yours with `id -u`. If it is not 1000, run Composer with your own ID:
+
+```bash
+docker compose exec -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer php composer install
+```
+
 ### PHP build fails
 Check:
 - whether `INSTALL_XDEBUG`, `INSTALL_IMAGICK`, or `INSTALL_PGSQL` is enabled

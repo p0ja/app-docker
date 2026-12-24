@@ -59,6 +59,8 @@ RUN set -eux; \
         pecl install imagick-3.8.1 && docker-php-ext-enable imagick; \
     fi
 
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
 RUN adduser --disabled-password --gecos "" app
 USER app
 

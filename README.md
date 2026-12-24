@@ -37,7 +37,7 @@ Use:
 
 ## Default services
 - **web**: Nginx
-- **php**: custom PHP-FPM image
+- **php**: custom PHP-FPM image with Composer 2
 
 ## Optional services via Docker Compose profiles
 - **mysql** (`db`): MariaDB database
@@ -132,6 +132,23 @@ docker compose config
    - `INSTALL_XDEBUG=true`
    - `INSTALL_IMAGICK=true`
 7. If the default Nginx template does not fit your app style, switch to one of the example templates in `docker/conf.d/examples/`.
+
+## Composer
+Composer runs inside the `php` container, in `/app`, so packages are installed into `./app/vendor`. Start the stack first.
+
+Install the packages of an app that already has a `composer.json`:
+
+```bash
+docker compose exec php composer install
+```
+
+Add a package (this creates `composer.json` if there is none):
+
+```bash
+docker compose exec php composer require monolog/monolog
+```
+
+If you already have an image from before Composer was added, rebuild it first (`docker compose build php`, then `docker compose up -d`).
 
 ## Nginx template options
 - `docker/conf.d/nginx.conf.template` — default front-controller template

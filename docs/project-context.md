@@ -5,7 +5,7 @@ This repository is intended to be reusable as a starter for future PHP web appli
 
 Base services:
 - `web`: Nginx serving the app on the host port defined by `WEB_PORT`
-- `php`: custom PHP-FPM image built from `docker/php/Dockerfile`
+- `php`: custom PHP-FPM image with Composer, built from `docker/php/Dockerfile`
 
 Optional services via Docker Compose profiles:
 - `mysql` (`db`): MariaDB database
@@ -79,6 +79,7 @@ Mailpit UI <- MAILPIT_UI_PORT (optional, tools/mail profile)
 ## Current image versions
 - Nginx: `nginx:1.28-alpine`
 - PHP base image: `php:8.3-fpm-bookworm`
+- Composer: copied from `composer:2`
 - MariaDB: `mariadb:11.4`
 - PostgreSQL: `postgres:17-alpine`
 - Redis: `redis:7-alpine`
@@ -196,6 +197,7 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 - PHP always includes `pdo`, `pdo_mysql`, `mysqli`, `bcmath`, `exif`, `gd`, `intl`, and `zip`.
 - If `INSTALL_PGSQL=true`, the PHP image also installs `pdo_pgsql` and `pgsql`.
 - `xdebug` and `imagick` are optional and controlled by build args.
+- The `php` container runs as user `app` (ID 1000), so `composer` can only write to `./app` if that user can.
 - Redis, Adminer, and Mailpit are development conveniences and not required for every project.
 
 ## Known caveats
@@ -219,3 +221,4 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 - Made the `down` commands stop every profile, and made `make reset` ask before deleting database data.
 - Added the `.env.mysql` and `.env.pgsql` sample files.
 - Added `make validate` and a GitHub Actions workflow that runs the same checks.
+- Added Composer to the PHP image.

@@ -87,6 +87,8 @@ run_mode() {
         fail "services did not start"
     pass "services are up: $("${compose[@]}" ps --services | sort | paste -sd ' ')"
     check_http web 80
+    "${compose[@]}" exec -T php composer --version >/dev/null 2>&1 || fail "Composer does not run"
+    pass "Composer runs"
 
     if [ "$mode" != base ]; then
         check_database
