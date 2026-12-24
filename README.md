@@ -16,7 +16,7 @@ This starter may need adjustment for:
 - projects with unusual directory layouts or deployment assumptions
 
 ## Database modes
-This starter supports two common database modes:
+This starter supports two common database modes. The `cp` commands below overwrite an existing `.env`, so back it up first if you have customised it.
 
 ### MySQL / MariaDB mode
 Use:
@@ -33,11 +33,7 @@ Use:
 - Compose profile: `postgres`
 - Sample settings: `cp .env.pgsql .env`
 
-If your PHP application needs native PostgreSQL support, enable PostgreSQL extensions during build with:
-
-```env
-INSTALL_PGSQL=true
-```
+`INSTALL_PGSQL=true` installs the `pdo_pgsql` and `pgsql` PHP extensions when the image is built. The bundled `app/config/db.php` needs `pdo_pgsql` to connect in this mode. Rebuild the image after changing the setting (`docker compose build php`).
 
 ## Default services
 - **web**: Nginx
@@ -112,7 +108,7 @@ docker compose --profile db --profile postgres --profile cache --profile mail --
 
 ## Quick reset and rebuild
 
-Use this sequence to test the full stack from a clean local state. This deletes all local database data (the `mysql_data` and `postgres_data` volumes).
+Use this sequence to test the full stack from a clean local state. This deletes all local database data (the `mysql_data` and `postgres_data` volumes) and overwrites `.env`. Back up `.env` first if you have customised it.
 
 ```bash
 cp .env-dist .env

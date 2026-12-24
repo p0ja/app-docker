@@ -50,7 +50,7 @@ If using the `postgres` profile, check:
 - `DB_DRIVER=pgsql`
 - `DB_HOST=postgres`
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
-- `INSTALL_PGSQL=true` if the PHP app requires native PostgreSQL extensions
+- `INSTALL_PGSQL=true`, which the bundled `app/config/db.php` needs in this mode
 - `docker compose --profile postgres logs postgres`
 - rebuild after enabling PostgreSQL extensions:
   ```bash
